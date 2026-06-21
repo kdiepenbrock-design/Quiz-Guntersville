@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Life vs. Small-Town Living Quiz</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #f4f4f4;
+    }
+    h1 {
+        text-align: center;
+    }
+    .question {
+        background: white;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .correct {
+        color: green;
+        font-weight: bold;
+    }
+    .incorrect {
+        color: red;
+        font-weight: bold;
+    }
+    button {
+        display: block;
+        margin: 20px auto;
+        padding: 12px 24px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    #results {
+        text-align: center;
+        font-size: 1.2em;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🏙️ City Life or 🌳 Small-Town Living?</h1>
+
+<p><strong>Instructions:</strong> Read each statement and decide whether it supports city life or small-town living.</p>
+
+<form id="quiz">
+
+<div class="question">
+    <p>1. I love living near <strong>downtown</strong> because there are always shops, restaurants, and activities nearby.</p>
+    <label><input type="radio" name="q1" value="city"> City Life</label><br>
+    <label><input type="radio" name="q1" value="town"> Small-Town Living</label>
+    <div id="f1"></div>
+</div>
+
+<div class="question">
+    <p>2. Life here can be a little <strong>dull</strong>, but I enjoy the peace and quiet.</p>
+    <label><input type="radio" name="q2" value="city"> City Life</label><br>
+    <label><input type="radio" name="q2" value="town"> Small-Town Living</label>
+    <div id="f2"></div>
+</div>
+
+<div class="question">
+    <p>3. My neighbors are sometimes <strong>nosey</strong>, but they always look out for one another.</p>
+    <label><input type="radio" name="q3" value="city"> City Life</label><br>
+    <label><input type="radio" name="q3" value="town"> Small-Town Living</label>
+    <div id="f3"></div>
+</div>
+
+<div class="question">
+    <p>4. People often sit on their <strong>porches</strong> and chat with neighbors in the evening.</p>
+    <label><input type="radio" name="q4" value="city"> City Life</label><br>
+    <label><input type="radio" name="q4" value="town"> Small-Town Living</label>
+    <div id="f4"></div>
+</div>
+
+<div class="question">
+    <p>5. In the city, people usually <strong>don't care</strong> what you wear or how you look.</p>
+    <label><input type="radio" name="q5" value="city"> City Life</label><br>
+    <label><input type="radio" name="q5" value="town"> Small-Town Living</label>
+    <div id="f5"></div>
+</div>
+
+<div class="question">
+    <p>6. I enjoy <strong>hunting</strong> on weekends with my friends and family.</p>
+    <label><input type="radio" name="q6" value="city"> City Life</label><br>
+    <label><input type="radio" name="q6" value="town"> Small-Town Living</label>
+    <div id="f6"></div>
+</div>
+
+<div class="question">
+    <p>7. Nothing beats homemade <strong>barbecued chicken</strong> and <strong>cornbread</strong> at a community picnic.</p>
+    <label><input type="radio" name="q7" value="city"> City Life</label><br>
+    <label><input type="radio" name="q7" value="town"> Small-Town Living</label>
+    <div id="f7"></div>
+</div>
+
+<div class="question">
+    <p>8. Public transportation makes <strong>getting around</strong> easy even if I don't own a car.</p>
+    <label><input type="radio" name="q8" value="city"> City Life</label><br>
+    <label><input type="radio" name="q8" value="town"> Small-Town Living</label>
+    <div id="f8"></div>
+</div>
+
+<div class="question">
+    <p>9. Passing my <strong>driver's test</strong> was important because I need a car to get almost everywhere.</p>
+    <label><input type="radio" name="q9" value="city"> City Life</label><br>
+    <label><input type="radio" name="q9" value="town"> Small-Town Living</label>
+    <div id="f9"></div>
+</div>
+
+<div class="question">
+    <p>10. There are always new places to explore, and life never feels <strong>dull</strong>.</p>
+    <label><input type="radio" name="q10" value="city"> City Life</label><br>
+    <label><input type="radio" name="q10" value="town"> Small-Town Living</label>
+    <div id="f10"></div>
+</div>
+
+<button type="button" onclick="checkAnswers()">Check Answers</button>
+
+</form>
+
+<div id="results"></div>
+
+<script>
+function checkAnswers() {
+    const answers = {
+        q1: "city",
+        q2: "town",
+        q3: "town",
+        q4: "town",
+        q5: "city",
+        q6: "town",
+        q7: "town",
+        q8: "city",
+        q9: "town",
+        q10: "city"
+    };
+
+    let score = 0;
+
+    for (let q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        const feedback = document.getElementById("f" + q.substring(1));
+
+        if (!selected) {
+            feedback.innerHTML = "<span class='incorrect'>Please answer this question.</span>";
+            continue;
+        }
+
+        if (selected.value === answers[q]) {
+            score++;
+            feedback.innerHTML = "<span class='correct'>✓ Correct</span>";
+        } else {
+            feedback.innerHTML = "<span class='incorrect'>✗ Incorrect</span>";
+        }
+    }
+
+    document.getElementById("results").innerHTML =
+        `<h2>Your Score: ${score}/10</h2>`;
+}
+</script>
+
+</body>
+</html>
+
+To use it:
+
+Copy the code into a file called city-vs-town-quiz.html.
+Open the file in any web browser.
+Students can complete the quiz and get immediate feedback.
